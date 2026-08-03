@@ -22,7 +22,7 @@
         <p class="kicker"><span></span> QA Automation Engineer · Seoul</p>
         <h1>품질을 확인하는 데서 <br><em>반복 가능한 시스템</em>으로.</h1>
         <p class="intro">서비스 QA 경험을 바탕으로 사용자 흐름을 읽고, UI와 API 테스트를 오래 유지할 수 있는 자동화 구조로 설계합니다.</p>
-        <div class="hero-actions"><a class="button dark" href="#work">프로젝트 살펴보기</a><a class="text-link" href="https://github.com/qa-kks/qa_project" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        <div class="hero-actions"><a class="button dark" href="#work">프로젝트 살펴보기</a><a class="text-link" href="https://github.com/qa-kks" target="_blank" rel="noreferrer">GitHub ↗</a></div>
       </div>
       <aside class="status-card reveal" aria-label="프로필 요약">
         <div class="signal"><i></i> Open to opportunities</div>
@@ -45,9 +45,101 @@
         <div class="architecture"><p>TEST ARCHITECTURE</p><ol><li><b>Tests</b><span>시나리오와 검증 의도</span></li><li><b>Pages</b><span>화면 동작과 locator</span></li><li><b>Utils</b><span>대기 · 로그 · 알림</span></li></ol><div class="outcome">Outcome <strong>변경 영향과 중복을 줄인 유지보수 구조</strong></div></div>
       </article>
       <article class="case case-light reveal">
-        <div class="case-no">02</div><div class="case-copy"><p class="label">API AUTOMATION</p><h3>Elice Classroom</h3><p>게시글, 강의, 코스, 스케줄 API를 정상·예외·인증·인가·시나리오 관점으로 분류하고 공통 helper 기반으로 구현했습니다.</p><div class="chips"><span>requests</span><span>pytest</span><span>REST API</span><span>CI/CD</span></div></div>
-        <div class="matrix"><div><span>Positive</span><b>정상 흐름</b></div><div><span>Validation</span><b>경계·잘못된 값</b></div><div><span>Auth</span><b>인증·인가</b></div><div><span>Scenario</span><b>생성→조회→수정→삭제</b></div><p>API 핵심 흐름과 예외 조건 검증</p></div>
+        <div class="case-no">02</div><div class="case-copy"><p class="label">LXP API AUTOMATION</p><h3>200ok</h3><p>팀 프로젝트에서 Board API와 공통 요청 기반, Jenkins 파이프라인, Allure·요약 리포팅을 담당했습니다. 기능 검증부터 실행 안전장치와 결과 공유까지 반복 가능한 흐름으로 연결했습니다.</p><div class="chips"><span>Python</span><span>pytest</span><span>requests</span><span>Jenkins</span><span>Allure</span></div><a class="case-link" href="https://github.com/qa-kks/qa_project_02" target="_blank" rel="noreferrer">View repository ↗</a></div>
+        <div class="matrix project-metrics project-capabilities">
+          <div><span>01</span><b>게시판 기능 검증</b><small>조회·등록·수정·삭제부터 입력값·인증·권한까지 사용자 흐름에 맞춰 검증</small></div>
+          <div><span>02</span><b>공통 기능 구성</b><small>요청·인증·환경 설정을 하나로 묶어 반복 코드와 수정 범위 축소</small></div>
+          <div><span>03</span><b>안전한 테스트 실행</b><small>잘못된 실행을 막고 테스트가 끝나면 생성된 데이터를 자동 정리</small></div>
+          <div><span>04</span><b>결과 확인과 공유</b><small>리포트와 알림으로 실행 결과와 실패 원인을 팀에 공유</small></div>
+          <p>기능 검증에 그치지 않고, 안전하게 실행하고 반복할 수 있는 자동화 기반을 담당했습니다.</p>
+        </div>
       </article>
+    </section>
+
+    <section class="api-story" aria-labelledby="api-story-title">
+      <header class="api-story-head reveal">
+        <p class="kicker">Project deep dive · 200ok</p>
+        <div>
+          <h2 id="api-story-title">검증은 테스트에,<br><em>반복은 구조에.</em></h2>
+          <p>Board 기능 검증에 더해 환경·인증·요청·리포팅을 공통화하고, 실제 API의 우발적 호출을 막는 안전장치까지 설계했습니다.</p>
+        </div>
+      </header>
+
+      <div class="api-domain-strip reveal" aria-label="개인 담당 범위">
+        <div><span>01</span><b>BOARD API</b><small>CRUD · 입력값 · 인증 · 권한</small></div>
+        <div><span>02</span><b>COMMON CORE</b><small>ApiClient · token · fixture</small></div>
+        <div><span>03</span><b>JENKINS</b><small>MR gate · prod/dev 분리</small></div>
+        <div><span>04</span><b>REPORTING</b><small>Allure · Markdown · JSON</small></div>
+      </div>
+
+      <section class="api-architecture reveal" aria-labelledby="architecture-title">
+        <div class="api-side-label"><span>01</span><p>TEST<br>ARCHITECTURE</p></div>
+        <div class="api-section-body">
+          <header>
+            <p class="label">Reusable foundation</p>
+            <h3 id="architecture-title">테스트는 검증 의도만 남기고,<br>공통 책임은 계층으로 분리했습니다.</h3>
+          </header>
+          <ol class="architecture-flow">
+            <li><span>ENV</span><b>Environment</b><p>.env/.env.dev로 URL·계정·실행 조건 분리</p></li>
+            <li><span>AUTH</span><b>Authentication</b><p>토큰 fixture와 조건별 client factory 구성</p></li>
+            <li><span>CLIENT</span><b>API Client</b><p>Authorization·조직 Header·timeout 공통 처리</p></li>
+            <li><span>BOARD</span><b>Tests</b><p>CRUD·필수값·경계값·인증·소유권 시나리오 검증</p></li>
+            <li><span>REPORT</span><b>Reports</b><p>Allure·Markdown·JSON·마스킹 로그 생성</p></li>
+          </ol>
+          <div class="architecture-results">
+            <article><strong>104</strong><p>수집된 Board 테스트</p></article>
+            <article><strong>49</strong><p>Board 테스트 함수</p></article>
+            <article><strong>24</strong><p>Board 테스트 파일</p></article>
+            <p>Parametrize로 49개 함수에서 104개 조건을 수집하고, 공통 fixture로 인증과 식별자 준비를 재사용했습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pipeline-block reveal" aria-labelledby="pipeline-title">
+        <header>
+          <p class="kicker">02 · Delivery pipeline</p>
+          <h3 id="pipeline-title">코드 검증부터 결과 공유까지,<br>테스트가 스스로 흐르도록.</h3>
+        </header>
+        <div class="pipeline-flow" aria-label="GitLab부터 알림까지 이어지는 자동화 파이프라인">
+          <article><span>01 / TRIGGER</span><b>GitLab MR</b><p>Webhook으로 변경을 감지하고 품질 게이트를 시작합니다.</p></article>
+          <i>→</i>
+          <article><span>02 / GATE</span><b>Jenkins</b><p>Ruff·수집·fixture 계획 검증 후 병합 가능 여부를 판단합니다.</p></article>
+          <i>→</i>
+          <article><span>03 / TEST</span><b>API Regression</b><p>병합 후 prod 조회와 dev 변경·권한 테스트를 실행합니다.</p></article>
+          <i>→</i>
+          <article><span>04 / SHARE</span><b>Report & Notify</b><p>Allure·DEBUG 로그를 보관하고 Discord·Slack으로 결과를 전달합니다.</p></article>
+        </div>
+        <p class="pipeline-statement">MR에서는 <strong>정적 검사·수집·fixture 계획</strong>을 검증하고, 병합 이후에는 prod/dev 회귀 테스트와 결과 공유를 자동 실행했습니다.</p>
+      </section>
+
+      <section class="trouble-block reveal" aria-labelledby="trouble-title">
+        <header>
+          <p class="kicker">03 · Troubleshooting</p>
+          <h3 id="trouble-title">실패해도 남지 않는<br><em>테스트 데이터.</em></h3>
+          <p>게시글 생성 직후 ID와 작성자 client를 등록하고, 어떤 종료 경로에서도 정리되도록 cleanup 책임을 분리했습니다.</p>
+        </header>
+        <div class="trouble-evidence">
+          <div class="response-card response-fast"><span>On create</span><strong>TRACK</strong><b>REGISTER</b><p>게시글 ID·TC ID·소유자 역할·작성자 client를 생성 직후 기록</p></div>
+          <div class="evidence-arrow">→</div>
+          <div class="response-card response-slow"><span>On teardown</span><strong>CLEAN</strong><b>FINALLY</b><p>PASS·FAIL 여부와 무관하게 작성자 권한으로 남은 데이터를 원복</p></div>
+        </div>
+        <ol class="trouble-steps">
+          <li><span>Problem</span><p>assertion 실패 시 마지막 삭제 코드에 도달하지 못해 게시글이 다음 실행을 오염시켰습니다.</p></li>
+          <li><span>Design</span><p>생성과 동시에 registry에 등록하고 각 게시글의 작성자 client를 함께 보관했습니다.</p></li>
+          <li><span>Result</span><p>yield fixture 종료 단계에서 일괄 정리해 실패 경로에서도 데이터 격리를 유지했습니다.</p></li>
+        </ol>
+      </section>
+
+      <section class="api-outcomes reveal" aria-labelledby="outcomes-title">
+        <header><p class="kicker">04 · Quality value</p><h3 id="outcomes-title">테스트의 수보다,<br>실행의 신뢰를.</h3></header>
+        <div class="outcome-numbers">
+          <article><span>01 / COVERAGE</span><strong>경계를<br>검증하다</strong><p>정상 흐름뿐 아니라 입력값·인증·역할·소유권 조건까지 확인했습니다.</p></article>
+          <article><span>02 / REUSABILITY</span><strong>반복을<br>통합하다</strong><p>공통 Client와 fixture로 테스트마다 반복되던 준비 과정을 모았습니다.</p></article>
+          <article><span>03 / ISOLATION</span><strong>영향을<br>격리하다</strong><p>데이터 생성과 정리를 연결해 테스트 실행 사이의 영향을 줄였습니다.</p></article>
+          <article><span>04 / TRACEABILITY</span><strong>근거를<br>남기다</strong><p>실패 원인을 리포트·로그·알림으로 확인할 수 있게 구성했습니다.</p></article>
+        </div>
+        <p class="outcome-note">개인 담당 범위를 명확히 하고, 팀이 함께 확장할 수 있는 자동화 구조로 연결했습니다.</p>
+      </section>
     </section>
 
     <section class="leadership-stage" id="approach">
@@ -86,7 +178,7 @@
     <section class="toolbox section reveal"><p class="kicker">Toolbox</p><div class="tools"><span>Python</span><span>pytest</span><span>Selenium</span><span>requests</span><span>Postman</span><span>Swagger</span><span>Allure</span><span>GitLab CI/CD</span><span>JIRA</span><span>Confluence</span></div></section>
   </main>
 
-  <footer id="contact"><p class="kicker">Let’s build quality</p><h2>더 빠르게 발견하고,<br>더 안정적으로 반복합니다.</h2><div><a href="mailto:iid@kakao.com">iid@kakao.com ↗</a><a href="https://github.com/qa-kks/qa_project" target="_blank" rel="noreferrer">GitHub ↗</a></div><small>© 2026 KIM GWANGSEON</small></footer>
+  <footer id="contact"><p class="kicker">Let’s build quality</p><h2>더 빠르게 발견하고,<br>더 안정적으로 반복합니다.</h2><div><a href="mailto:iid@kakao.com">iid@kakao.com ↗</a><a href="https://github.com/qa-kks" target="_blank" rel="noreferrer">GitHub ↗</a></div><small>© 2026 KIM GWANGSEON</small></footer>
   <button class="to-top" aria-label="맨 위로">↑</button>
   <script src="script.js"></script>
 </body>
